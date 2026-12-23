@@ -1,8 +1,27 @@
 # Money Grow
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-green.svg)](#quick-start)
+[![35 Global Sources](https://img.shields.io/badge/Global%20Sources-35-teal.svg)](scripts/sources.json)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#contributing)
+[![Sponsor](https://img.shields.io/badge/Sponsor-PayPal-ff69b4.svg)](#support)
+
 **A global, English-first skill for resume-based opportunity analysis, salary intelligence, and tiered, approval-gated career actions.**
 
 Money Grow starts by reading your resume or a voice note, confirms only the missing preferences one multiple-choice question at a time, checks which global data sources are available, and then delivers a concise, source-cited opportunity brief. It covers jobs, compensation benchmarks, frontier technology, and monetization channels across North America, Europe, Asia-Pacific, Latin America, and remote-first markets worldwide.
+
+**Built for**: job seekers and career switchers targeting global or remote roles · freelancers and builders looking for validated monetization paths · AI agent users who want evidence-based career advice with hard safety guardrails (no payments, no account changes, no unsolicited outbound actions).
+
+> **Why it stands out**: most career tools dump endless job lists. Money Grow reads your evidence first, asks one question per turn, scores opportunities on six dimensions, hard-blocks high-risk scams, and ends every reply with a 3-line recap.
+
+## Install as an AI Skill
+
+Copy this repository (or just `SKILL.md` plus `references/`, `scripts/`, and `templates/`) into your agent's skills directory, for example `skills/money-grow/`. No third-party packages are required; the included scripts use only the Python standard library.
+
+```bash
+git clone https://github.com/GEZHIJIAN/Money-grow.git
+# Then open with: "Here is my resume; tell me which global opportunities fit me best."
+```
 
 ## What it does
 
@@ -97,6 +116,10 @@ Money Grow provides research-based career and income guidance, not guaranteed ea
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Contributing
+
+Issues and pull requests are welcome. Good first contributions include adding a verified global data source to `scripts/sources.json`, improving the scoring rubric, translating templates, or reporting a broken source with its official documentation link.
 
 ## Support
 
