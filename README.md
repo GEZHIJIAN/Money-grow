@@ -1,0 +1,99 @@
+# Money Grow
+
+**A global, English-first skill for resume-based opportunity analysis, salary intelligence, and tiered, approval-gated career actions.**
+
+Money Grow starts by reading your resume or a voice note, confirms only the missing preferences one multiple-choice question at a time, checks which global data sources are available, and then delivers a concise, source-cited opportunity brief. It covers jobs, compensation benchmarks, frontier technology, and monetization channels across North America, Europe, Asia-Pacific, Latin America, and remote-first markets worldwide.
+
+## What it does
+
+- **Resume / voice first**: builds a skill-and-income profile from evidence, never from assumptions.
+- **One question per turn**: at most 4 multiple-choice questions, only for information not already in the resume.
+- **Global source catalog**: 35 curated sources across 4 categories, tagged by region, access mode, and reliability tier.
+- **Unified data model**: SQLite-compatible schema for sources, jobs, salary benchmarks, technology signals, monetization signals, profiles, scored opportunities, briefs, and an immutable action log.
+- **Six-dimension scoring**: weighted 0-100 ranking with a hard block on high-risk opportunities.
+- **Concise by default**: Top 5 highlights, at most 3 actions, and a mandatory 3-line recap at the end of every reply.
+- **Safety-first autonomy**: L0-L3 tiers; funds and account changes are permanently prohibited.
+
+## Repository layout
+
+```
+.
+├── SKILL.md                            # Full skill definition (English, global scope)
+├── README.md                           # This file
+├── LICENSE                             # MIT
+├── references/
+│   ├── global-data-sources.md          # Global source catalog and compliance notes
+│   ├── database-schema.sql             # Unified global data model (SQLite-compatible)
+│   └── scoring-rubric.md               # Six-dimension scoring and risk tiers
+├── templates/
+│   ├── data-access-request.md          # Minimal data-access request + 3 options
+│   ├── fit-analysis.md                 # Skill inventory and ranked fit directions
+│   └── daily-brief.md                  # Daily global opportunity brief + recap
+├── scripts/
+│   ├── sources.json                    # Machine-readable registry of 35 global sources
+│   ├── init_db.py                      # Create DB and seed the source registry
+│   └── opportunity_score.py            # Six-dimension scoring, ranking, optional DB persistence
+└── data/                               # Local SQLite database (gitignored)
+```
+
+## Quick start
+
+Requirements: Python 3.8+ (standard library only; no third-party packages).
+
+```bash
+# 1. Initialize the local global opportunity database
+python3 scripts/init_db.py --db data/money_grow.db
+
+# 2. Score and rank a sample set of opportunities
+cat > /tmp/opportunities.json <<'EOF'
+[
+  {"id": "opp-a", "title": "Senior Data Engineer (Remote, EU)",
+   "scores": {"fit": 4, "income": 4, "cost": 5, "window": 4, "competition": 2, "risk": 5}},
+  {"id": "opp-b", "title": "Upfront-fee 'guaranteed job' agency",
+   "scores": {"fit": 3, "income": 5, "risk": 0}}
+]
+EOF
+
+python3 scripts/opportunity_score.py --input /tmp/opportunities.json --out /tmp/ranked.json
+# Optional: persist results into the SQLite database
+python3 scripts/opportunity_score.py --input /tmp/opportunities.json --db data/money_grow.db
+```
+
+`opp-b` is hard-blocked because `risk = 0`; `opp-a` ranks first with `confidence: full`.
+
+## Global coverage at a glance
+
+| Category | Example sources | Regions |
+|----------|-----------------|---------|
+| Jobs & hiring | Greenhouse, Lever, Ashby, Adzuna, USAJOBS, EURES, LinkedIn Jobs, Wellfound, RemoteOK, Seek, Naukri, JobStreet | Global, US, EU, ANZ, India, SEA, remote-first |
+| Salary & labor market | Levels.fyi, BLS OEWS, O*NET, Eurostat, UK ONS, OECD, World Bank WDI, Robert Half | Global, US, EU, UK, OECD |
+| Frontier technology | GitHub API, arXiv, Hacker News, Stack Overflow Survey, official cloud/AI docs | Global |
+| Monetization | Product Hunt, Upwork, Toptal, Gumroad, Lemon Squeezy, Google Trends | Global |
+
+See `references/global-data-sources.md` for the full catalog, access modes, reliability tiers, and terms-of-service notes.
+
+## Authorization tiers
+
+| Level | Scope | Approval |
+|-------|-------|----------|
+| L0 | Read-only retrieval, analysis, and advice | Default; no account access |
+| L1 | Drafts only (messages, resume notes, application lists) | Client executes manually |
+| L2 | Single low-risk external action | Full Execution Plan, then explicit per-item confirmation |
+| L3 | Auto search/greetings inside an explicit allowlist | Per-item log; outside allowlist falls back to L2 |
+
+**Permanent prohibitions**: no transfers, payments, withdrawals, investment or crypto orders, loans, guarantees, or payment-method changes; no password/identity/binding changes; no impersonation or contract signing; no scraping bypass, fake resumes, or mass outreach; no third-party personal data collection.
+
+## Data and privacy
+
+- The client profile table stores no bank, payment, government ID, home address, or contact fields.
+- Resumes and voice transcripts are never written into outbound content or briefs.
+- Source currency and pay basis are preserved; do not silently convert or average across markets.
+- Source access must use official APIs, public datasets, or explicitly authorized connectors; honor each platform's terms of service and attribution requirements.
+
+## Disclaimer
+
+Money Grow provides research-based career and income guidance, not guaranteed earnings, investment advice, legal advice, tax advice, or medical advice. All income ranges are estimates with uncertainty. Verify every listing, compensation figure, and contract directly with the original source before acting.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
