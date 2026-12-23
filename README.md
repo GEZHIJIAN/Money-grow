@@ -97,3 +97,7 @@ Money Grow provides research-based career and income guidance, not guaranteed ea
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Support
+
+If Money Grow saved you time, you can support its development via [PayPal](https://www.paypal.me/shenbai1917) or use the **Sponsor** button in the repository sidebar.
